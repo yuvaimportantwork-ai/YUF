@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Call Letter – SMC Clerk Mock Test 2026 | Yuva Upnishad Foundation</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; background: #f0f2f5; min-height: 100vh; padding: 20px 12px 40px; color: #111; }
+
+  .page-header { text-align: center; margin-bottom: 24px; }
+  .page-header h1 { font-size: 22px; font-weight: 700; color: #1a237e; }
+  .page-header p { font-size: 14px; color: #555; margin-top: 4px; }
+
+  .form-card { background: #fff; border-radius: 12px; padding: 20px; max-width: 560px; margin: 0 auto 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+  .form-card h2 { font-size: 13px; font-weight: 700; color: #1a237e; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 14px; border-bottom: 1.5px solid #e8eaf6; padding-bottom: 8px; }
+
+  .exam-info-box { background: #e8eaf6; border-left: 4px solid #1a237e; border-radius: 0 8px 8px 0; padding: 12px 16px; max-width: 560px; margin: 0 auto 20px; }
+  .exam-info-box .label { font-size: 11px; color: #5c6bc0; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; margin-bottom: 8px; }
+  .exam-info-box table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .exam-info-box td { padding: 3px 0; }
+  .exam-info-box td:first-child { color: #444; width: 130px; }
+  .exam-info-box td:last-child { font-weight: 600; color: #1a237e; }
+
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .row.full { grid-template-columns: 1fr; }
+  label { font-size: 13px; color: #444; display: block; margin-bottom: 4px; font-weight: 500; }
+  input[type=text], input[type=tel], input[type=email], select {
+    width: 100%; padding: 9px 11px; font-size: 14px; font-family: Arial, sans-serif;
+    border: 1px solid #ccc; border-radius: 6px; outline: none; color: #111;
+    background: #fafafa;
+  }
+  input:focus { border-color: #3949ab; background: #fff; box-shadow: 0 0 0 3px rgba(57,73,171,0.1); }
+  .required { color: #c62828; }
+
+  .photo-section { display: flex; align-items: flex-start; gap: 14px; }
+  .photo-box { width: 90px; height: 108px; border: 1.5px dashed #9fa8da; border-radius: 6px; background: #f5f6ff; display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; cursor: pointer; }
+  .photo-box img { width: 100%; height: 100%; object-fit: cover; border-radius: 4px; }
+  .photo-box .ph-icon { font-size: 28px; color: #9fa8da; }
+  .photo-box .ph-text { font-size: 10px; color: #9fa8da; margin-top: 4px; text-align: center; }
+  .photo-info { flex: 1; }
+  .photo-info p { font-size: 13px; color: #555; line-height: 1.6; }
+  .photo-info .note { font-size: 11px; color: #888; margin-top: 4px; }
+  input[type=file] { display: none; }
+  .upload-btn { display: inline-block; margin-top: 8px; padding: 7px 14px; font-size: 13px; border: 1px solid #3949ab; color: #3949ab; border-radius: 6px; cursor: pointer; background: transparent; }
+  .upload-btn:hover { background: #e8eaf6; }
+
+  .err-msg { font-size: 13px; color: #c62828; background: #ffebee; border-radius: 6px; padding: 10px 14px; margin: 0 auto 16px; max-width: 560px; display: none; }
+
+  .gen-btn { display: block; width: 100%; max-width: 560px; margin: 0 auto; padding: 13px; font-size: 16px; font-weight: 700; color: #fff; background: #1a237e; border: none; border-radius: 8px; cursor: pointer; letter-spacing: 0.02em; }
+  .gen-btn:hover { background: #283593; }
+  .gen-btn:active { background: #0d1642; }
+
+  /* ---- CALL LETTER PREVIEW ---- */
+  #preview-section { display: none; max-width: 700px; margin: 28px auto 0; }
+  #preview-section h2 { font-size: 16px; font-weight: 700; color: #1a237e; margin-bottom: 12px; text-align: center; }
+
+  #call-letter {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 28px 32px;
+    color: #111;
+    font-family: Arial, sans-serif;
+  }
+
+  .cl-header { text-align: center; border-bottom: 2.5px solid #1a237e; padding-bottom: 14px; margin-bottom: 18px; }
+  .cl-header .inst { font-size: 20px; font-weight: 700; color: #1a237e; letter-spacing: 1.5px; }
+  .cl-header .tagline { font-size: 12px; color: #5c6bc0; margin-top: 3px; letter-spacing: 0.5px; }
+  .cl-header .doc-title { font-size: 15px; font-weight: 700; color: #c62828; margin-top: 8px; letter-spacing: 2px; border: 1.5px solid #c62828; display: inline-block; padding: 3px 18px; border-radius: 4px; }
+
+  .cl-body { display: flex; gap: 16px; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+  .cl-student-table { flex: 1; border-collapse: collapse; font-size: 13px; }
+  .cl-student-table td { padding: 5px 6px 5px 0; vertical-align: top; }
+  .cl-student-table td:first-child { color: #555; white-space: nowrap; width: 130px; }
+  .cl-student-table td:last-child { font-weight: 600; }
+
+  .cl-photo { width: 90px; flex-shrink: 0; text-align: center; }
+  .cl-photo-box { width: 90px; height: 108px; border: 1px solid #aaa; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #999; text-align: center; background: #fafafa; overflow: hidden; }
+  .cl-photo-box img { width: 100%; height: 100%; object-fit: cover; }
+  .cl-photo-sig { font-size: 10px; color: #777; margin-top: 4px; }
+  .cl-photo-sigline { border-bottom: 1px solid #aaa; width: 90px; margin-top: 20px; }
+
+  .cl-exam-box { background: #e8eaf6; border-left: 4px solid #1a237e; border-radius: 0 6px 6px 0; padding: 12px 16px; margin-bottom: 16px; }
+  .cl-exam-box .exam-title { font-size: 15px; font-weight: 700; color: #1a237e; margin-bottom: 8px; }
+  .cl-exam-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .cl-exam-table td { padding: 3px 0; }
+  .cl-exam-table td:first-child { color: #444; width: 140px; font-weight: 600; }
+
+  .cl-instructions { font-size: 12px; color: #222; margin-bottom: 16px; }
+  .cl-instructions .inst-head { font-weight: 700; font-size: 13px; margin-bottom: 6px; }
+  .cl-instructions ol { padding-left: 18px; line-height: 2; }
+
+  .cl-footer { display: flex; justify-content: space-between; align-items: flex-end; border-top: 1px solid #ccc; padding-top: 12px; font-size: 12px; }
+  .cl-footer .issue { color: #555; }
+  .cl-footer .sig-block { text-align: center; }
+  .cl-footer .sig-line { border-bottom: 1px solid #333; width: 130px; margin-bottom: 4px; }
+  .cl-footer .sig-label { font-size: 12px; color: #333; font-weight: 600; }
+  .cl-footer .sig-inst { font-size: 11px; color: #666; }
+
+  .print-btn { display: block; width: 100%; padding: 13px; font-size: 15px; font-weight: 700; background: transparent; color: #1a237e; border: 2px solid #1a237e; border-radius: 8px; cursor: pointer; margin-top: 14px; letter-spacing: 0.02em; }
+  .print-btn:hover { background: #e8eaf6; }
+
+  @media (max-width: 480px) {
+    .row { grid-template-columns: 1fr; }
+    #call-letter { padding: 18px 14px; }
+    .cl-body { flex-direction: column-reverse; }
+    .cl-photo { align-self: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <h1>&#127891; Yuva Upnishad Foundation</h1>
+  <p>SMC Clerk Mock Test 2026 — Call Letter Generation</p>
+</div>
+
+<!-- Exam Info Box (pre-filled, locked) -->
+<div class="exam-info-box">
+  <div class="label">&#128197; Exam Details (Pre-filled)</div>
+  <table>
+    <tr><td>Exam Name</td><td>SMC Clerk Mock Test 2026</td></tr>
+    <tr><td>Exam Dates</td><td>5 / 6 / 7 / 8 July 2026</td></tr>
+    <tr><td>Exam Time</td><td>10:30 AM</td></tr>
+    <tr><td>Reporting Time</td><td>9:45 AM</td></tr>
+    <tr><td>Venue</td><td>Adajan Branch</td></tr>
+    <tr><td>Organized By</td><td>Yuva Upnishad Foundation</td></tr>
+  </table>
+</div>
+
+<!-- Student Form -->
+<div class="form-card">
+  <h2>&#128100; Your Details</h2>
+
+  <div class="row">
+    <div>
+      <label>Full Name <span class="required">*</span></label>
+      <input type="text" id="stuName" placeholder="As per ID card" />
+    </div>
+    <div>
+      <label>Roll Number <span class="required">*</span></label>
+      <input type="text" id="rollNo" placeholder="e.g. 2026001" />
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+      <label>Exam Date <span class="required">*</span></label>
+      <select id="examDate">
+        <option value="">-- Select your date --</option>
+        <option value="Sunday, 5 July 2026">5 July 2026 (Sunday)</option>
+        <option value="Monday, 6 July 2026">6 July 2026 (Monday)</option>
+        <option value="Tuesday, 7 July 2026">7 July 2026 (Tuesday)</option>
+        <option value="Wednesday, 8 July 2026">8 July 2026 (Wednesday)</option>
+      </select>
+    </div>
+    <div>
+      <label>Class / Batch <span class="required">*</span></label>
+      <input type="text" id="stuClass" placeholder="e.g. Batch A / Morning" />
+    </div>
+  </div>
+
+  <div class="row full">
+    <div>
+      <label>Father's / Guardian's Name</label>
+      <input type="text" id="parentName" placeholder="Father or guardian name" />
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+      <label>Mobile Number <span class="required">*</span></label>
+      <input type="tel" id="contact" placeholder="10-digit number" maxlength="10" />
+    </div>
+    <div>
+      <label>Email (optional)</label>
+      <input type="email" id="email" placeholder="your@email.com" />
+    </div>
+  </div>
+</div>
+
+<!-- Photo Upload -->
+<div class="form-card">
+  <h2>&#128247; Passport Photo (optional)</h2>
+  <div class="photo-section">
+    <div class="photo-box" id="photoBox" onclick="document.getElementById('photoInput').click()">
+      <div class="ph-icon">&#128100;</div>
+      <div class="ph-text">Tap to upload</div>
+    </div>
+    <div class="photo-info">
+      <p>Upload a passport-size photo. It will appear on your call letter.</p>
+      <p class="note">If you skip this, the call letter will have a blank box — you can paste a physical photo later.</p>
+      <label class="upload-btn" for="photoInput">&#128247; Choose Photo</label>
+      <input type="file" id="photoInput" accept="image/*" onchange="previewPhoto(this)" />
+    </div>
+  </div>
+</div>
+
+<div class="err-msg" id="errMsg"></div>
+
+<button class="gen-btn" onclick="generateLetter()">&#128196; Generate My Call Letter</button>
+
+<!-- Preview + Download -->
+<div id="preview-section">
+  <h2>&#9989; Your Call Letter is Ready</h2>
+  <div id="call-letter"></div>
+  <button class="print-btn" onclick="printLetter()">&#128438; Print / Save as PDF</button>
+</div>
+
+<script>
+  let photoDataUrl = null;
+
+  function previewPhoto(input) {
+    if (!input.files || !input.files[0]) return;
+    const file = input.files[0];
+    if (file.size > 3 * 1024 * 1024) { alert('Photo must be under 3MB.'); return; }
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      photoDataUrl = e.target.result;
+      const box = document.getElementById('photoBox');
+      box.innerHTML = '<img src="' + photoDataUrl + '" alt="Your photo" />';
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function v(id) { return (document.getElementById(id)||{}).value || ''; }
+
+  function generateLetter() {
+    const name = v('stuName').trim();
+    const roll = v('rollNo').trim();
+    const date = v('examDate');
+    const cls  = v('stuClass').trim();
+    const mob  = v('contact').trim();
+
+    const errors = [];
+    if (!name) errors.push('Full Name');
+    if (!roll) errors.push('Roll Number');
+    if (!date) errors.push('Exam Date');
+    if (!cls)  errors.push('Class / Batch');
+    if (!mob || mob.length < 10) errors.push('Valid Mobile Number (10 digits)');
+
+    const errEl = document.getElementById('errMsg');
+    if (errors.length) {
+      errEl.style.display = 'block';
+      errEl.textContent = 'Please fill in: ' + errors.join(', ');
+      errEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    errEl.style.display = 'none';
+
+    const today = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'long', year: 'numeric' });
+
+    const photoHtml = photoDataUrl
+      ? '<img src="' + photoDataUrl + '" alt="Student photo" />'
+      : '<div style="width:90px;height:108px;display:flex;align-items:center;justify-content:center;font-size:10px;color:#aaa;text-align:center;border:1px solid #ccc;">Paste Photo Here</div>';
+
+    const parentRow = v('parentName') ? '<tr><td>Father\'s Name</td><td>: <b>' + v('parentName') + '</b></td></tr>' : '';
+    const emailRow  = v('email')      ? '<tr><td>Email</td><td>: ' + v('email') + '</td></tr>' : '';
+
+    document.getElementById('call-letter').innerHTML = `
+      <div class="cl-header">
+        <div class="inst">YUVA UPNISHAD FOUNDATION</div>
+        <div class="tagline">Adajan Branch, Surat</div>
+        <div class="doc-title">CALL LETTER</div>
+      </div>
+
+      <div class="cl-body">
+        <table class="cl-student-table">
+          <tr><td>Roll Number</td><td>: <b style="font-size:16px;color:#1a237e;">${roll}</b></td></tr>
+          <tr><td>Student Name</td><td>: <b>${name}</b></td></tr>
+          <tr><td>Batch / Class</td><td>: ${cls}</td></tr>
+          ${parentRow}
+          <tr><td>Mobile</td><td>: ${mob}</td></tr>
+          ${emailRow}
+          <tr><td>Exam Date</td><td>: <b style="color:#c62828;">${date}</b></td></tr>
+        </table>
+        <div class="cl-photo">
+          <div class="cl-photo-box">${photoHtml}</div>
+          <div class="cl-photo-sigline"></div>
+          <div class="cl-photo-sig">Candidate's Signature</div>
+        </div>
+      </div>
+
+      <div class="cl-exam-box">
+        <div class="exam-title">SMC Clerk Mock Test 2026</div>
+        <table class="cl-exam-table">
+          <tr><td>Exam Date</td><td>: <b>${date}</b></td></tr>
+          <tr><td>Reporting Time</td><td>: <b>9:45 AM</b></td></tr>
+          <tr><td>Exam Time</td><td>: <b>10:30 AM</b></td></tr>
+          <tr><td>Venue</td><td>: <b>Adajan Branch — Yuva Upnishad Foundation</b></td></tr>
+          <tr><td>Organized By</td><td>: Yuva Upnishad Foundation</td></tr>
+        </table>
+      </div>
+
+      <div class="cl-instructions">
+        <div class="inst-head">Instructions for Candidates:</div>
+        <ol>
+          <li>This call letter is mandatory for entry. No entry without it.</li>
+          <li>Report at the center by <b>9:45 AM</b> sharp. Late entry will not be allowed.</li>
+          <li>Carry a valid government-issued photo ID (Aadhaar / School ID).</li>
+          <li>Mobile phones, smartwatches, and electronic devices are strictly prohibited.</li>
+          <li>Use only blue or black ballpoint pen. No pencil allowed.</li>
+          <li>Do not leave the exam hall without permission of the invigilator.</li>
+        </ol>
+      </div>
+
+      <div class="cl-footer">
+        <div class="issue">Issue Date: ${today}</div>
+        <div class="sig-block">
+          <div class="sig-line"></div>
+          <div class="sig-label">Authorized Signature</div>
+          <div class="sig-inst">Yuva Upnishad Foundation</div>
+        </div>
+      </div>
+    `;
+
+    const section = document.getElementById('preview-section');
+    section.style.display = 'block';
+    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function printLetter() {
+    const content = document.getElementById('call-letter').innerHTML;
+    const win = window.open('', '_blank');
+    win.document.write(`<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>Call Letter – SMC Clerk Mock Test 2026</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 18mm 20mm; color: #111; font-size: 13px; }
+  .cl-header { text-align: center; border-bottom: 2.5px solid #1a237e; padding-bottom: 12px; margin-bottom: 16px; }
+  .inst { font-size: 20px; font-weight: 700; color: #1a237e; letter-spacing: 1.5px; }
+  .tagline { font-size: 12px; color: #5c6bc0; margin-top: 3px; }
+  .doc-title { font-size: 14px; font-weight: 700; color: #c62828; margin-top: 8px; letter-spacing: 2px; border: 1.5px solid #c62828; display: inline-block; padding: 3px 18px; border-radius: 4px; }
+  .cl-body { display: flex; gap: 14px; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
+  .cl-student-table { flex: 1; border-collapse: collapse; font-size: 13px; }
+  .cl-student-table td { padding: 4px 6px 4px 0; vertical-align: top; }
+  .cl-student-table td:first-child { color: #555; width: 130px; }
+  .cl-photo { width: 90px; flex-shrink: 0; text-align: center; }
+  .cl-photo-box { width: 90px; height: 108px; border: 1px solid #aaa; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #999; text-align: center; overflow: hidden; }
+  .cl-photo-box img { width: 100%; height: 100%; object-fit: cover; }
+  .cl-photo-sigline { border-bottom: 1px solid #aaa; width: 90px; margin-top: 22px; }
+  .cl-photo-sig { font-size: 10px; color: #777; margin-top: 3px; }
+  .cl-exam-box { background: #e8eaf6; border-left: 4px solid #1a237e; padding: 10px 14px; margin-bottom: 14px; }
+  .exam-title { font-size: 14px; font-weight: 700; color: #1a237e; margin-bottom: 6px; }
+  .cl-exam-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .cl-exam-table td { padding: 3px 0; }
+  .cl-exam-table td:first-child { color: #444; width: 140px; font-weight: 600; }
+  .cl-instructions { font-size: 12px; color: #222; margin-bottom: 14px; }
+  .inst-head { font-weight: 700; font-size: 13px; margin-bottom: 5px; }
+  ol { padding-left: 18px; line-height: 2; }
+  .cl-footer { display: flex; justify-content: space-between; align-items: flex-end; border-top: 1px solid #ccc; padding-top: 10px; font-size: 12px; }
+  .sig-block { text-align: center; }
+  .sig-line { border-bottom: 1px solid #333; width: 130px; margin-bottom: 3px; }
+  .sig-label { font-size: 12px; font-weight: 600; }
+  .sig-inst { font-size: 11px; color: #666; }
+  @media print { body { margin: 12mm 14mm; } .no-print { display: none; } }
+</style></head><body>
+${content}
+<br>
+<div class="no-print" style="text-align:center;margin-top:20px;">
+  <button onclick="window.print()" style="padding:10px 30px;font-size:15px;font-weight:700;background:#1a237e;color:#fff;border:none;border-radius:6px;cursor:pointer;margin-right:10px;">&#128438; Print / Save as PDF</button>
+  <button onclick="window.close()" style="padding:10px 20px;font-size:14px;border:1px solid #ccc;border-radius:6px;cursor:pointer;background:#fff;">Close</button>
+</div>
+</body></html>`);
+    win.document.close();
+  }
+</script>
+</body>
+</html>
